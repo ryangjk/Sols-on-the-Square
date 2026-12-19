@@ -1,0 +1,148 @@
+/* Uses the existing Tailwind .site-container. The header stays 5rem high on
+   both layouts so the menu page's top-20 category bar remains aligned. */
+.sols-nav, .sols-hero, .sols-about {
+  --sols-ivory: #fff8e9;
+  --sols-ink: #191915;
+  --sols-gold: #d2b27a;
+  --sols-serif: Georgia, "Times New Roman", serif;
+}
+.sols-nav {
+  background: var(--sols-ink);
+  color: var(--sols-ivory);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #d2b27a42;
+  height: 5rem;
+}
+.sols-nav-inner, .sols-links, .sols-actions { display: flex; align-items: center; }
+.sols-nav-inner { justify-content: space-between; height: 100%; }
+.sols-brand { width: min(15.5rem, 62vw); }
+.sols-brand img { display: block; width: 100%; height: auto; }
+.sols-links { gap: clamp(1.25rem, 3vw, 2.6rem); font-size: .94rem; }
+.sols-links a { padding: .6rem 0; }
+.sols-links a:hover, .sols-actions a:last-child:hover { color: var(--sols-gold); }
+.sols-links .sols-menu-link { border: 1px solid var(--sols-gold); padding: .55rem 1.6rem; }
+.sols-toggle { display: none; }
+.sols-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  min-height: clamp(32rem, 72svh, 48rem);
+  padding-block: 5rem;
+  color: var(--sols-ivory);
+  background: #211710;
+}
+.sols-hero > img, .sols-hero::before {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.sols-hero > img { z-index: -2; object-fit: cover; object-position: center 46%; }
+.sols-hero::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, #100c09f5, #100c09bf 31%, #100c0973 53%, #110c090d 85%);
+}
+.sols-kicker {
+  display: flex; align-items: center; gap: 1rem;
+  text-transform: uppercase; letter-spacing: .21em; font-size: .75rem;
+  font-weight: 600; color: #f2d599;
+}
+.sols-kicker::before { content: ""; width: 2.75rem; height: 1px; background: var(--sols-gold); }
+.sols-intro h1 {
+  margin: 1.5rem 0 1.35rem; font-family: var(--sols-serif);
+  font-size: clamp(5rem, 9vw, 8.6rem); letter-spacing: -.055em;
+  line-height: .95; font-weight: 400;
+}
+.sols-intro h1 em { display: block; font-size: .66em; letter-spacing: -.045em; line-height: 1.1; }
+.sols-subtitle { font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.5; }
+.sols-actions { gap: 2rem; margin-top: 2.25rem; font-size: .95rem; font-weight: 600; }
+.sols-actions a:first-child { background: var(--sols-ivory); color: var(--sols-ink); padding: .85rem 1.45rem; }
+.sols-actions a:first-child:hover { background: var(--sols-gold); }
+.sols-actions span, .sols-story span { margin-left: .85rem; }
+.sols-actions a:last-child, .sols-story a { text-decoration: underline; text-underline-offset: .38rem; }
+.sols-about { background: #f8f4eb; color: #29221d; }
+.sols-story {
+  display: grid; grid-template-columns: 1.12fr 1fr; align-items: center;
+  gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+.sols-story img { width: 100%; height: auto; }
+.sols-story h2 { font: 400 clamp(2.5rem, 4vw, 3.6rem)/1.1 var(--sols-serif); letter-spacing: -.04em; }
+.sols-story p { margin-top: 1rem; line-height: 1.72; }
+.sols-story a { display: inline-block; margin-top: 1.5rem; font-weight: 600; color: #873e2d; }
+@media (max-width: 47.99rem) {
+  .sols-toggle { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .sols-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 1rem 1.5rem 1.5rem;
+    background: var(--sols-ink); gap: .5rem; max-height: calc(100dvh - 5rem); overflow-y: auto;
+  }
+  .sols-links[data-expanded="true"] { display: grid; }
+  .sols-links .sols-menu-link { text-align: center; margin-top: .5rem; }
+  .sols-hero { align-items: end; min-height: clamp(30rem, 74svh, 40rem); padding-block: 5rem 3rem; }
+  .sols-hero > img { object-position: 56% 50%; }
+  .sols-hero::before { background: linear-gradient(0deg, #100b08f7, #100b08bd 55%, #100b0812 100%); }
+  .sols-intro h1 { font-size: clamp(4.2rem, 18vw, 6.5rem); }
+  .sols-actions { gap: 1.5rem; flex-wrap: wrap; }
+  .sols-story { grid-template-columns: 1fr; }
+}
+
+/* Continue the same palette in the existing pages. The menu and contact
+   information are still rendered by the original components. */
+.sols-nav { flex-shrink: 0; }
+.sols-nav :focus-visible, .sols-nav ~ :is(main, footer) :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.sols-nav ~ main {
+  background: #fffdf8;
+  color: #29221d;
+  --sols-heading: Georgia, "Times New Roman", serif;
+}
+.sols-nav ~ main :is(#visit, #careers) h2,
+.sols-nav ~ main:has(> nav[aria-label="Menu categories"]) h1 {
+  font: 400 clamp(2.5rem, 4vw, 3.6rem)/1.1 var(--sols-heading);
+  letter-spacing: -.04em;
+}
+.sols-nav ~ main :is(#visit, #careers) a {
+  color: #873e2d;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+.sols-nav ~ main :is(#visit, #careers) a:hover { color: #521e0a; }
+.sols-nav ~ main #visit h3 { font: 600 1.35rem/1.3 var(--sols-heading); }
+.sols-nav ~ main #visit iframe { border: 1px solid #d6c5ab; }
+.sols-nav ~ main #careers { border-top: 1px solid #dfd1bc; }
+.sols-nav ~ footer { color: #fff8e9; background: #191915; }
+.sols-nav ~ footer h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: .04em; }
+.sols-nav ~ footer a:hover { color: #d2b27a; }
+.sols-nav ~ footer .border-t { border-color: #d2b27a52; }
+.sols-nav ~ footer .text-gray-400 { color: #d4c8b6; }
+
+/* Keep the printed-menu layout, including inline Korean names and prices. */
+.sols-nav ~ main:has(> nav[aria-label="Menu categories"]) { background: #f8f4eb; }
+.sols-nav ~ main > nav[aria-label="Menu categories"] {
+  background: #fffaf0;
+  border-color: #d6c5ab;
+  top: 5rem;
+}
+.sols-nav ~ main > nav[aria-label="Menu categories"] a:hover { color: #873e2d; }
+.sols-nav ~ main > nav[aria-label="Menu categories"] .overflow-x-auto {
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: #aa8957 transparent;
+}
+.sols-nav ~ main > nav[aria-label="Menu categories"] a:first-child { margin-inline-start: auto; }
+.sols-nav ~ main > nav[aria-label="Menu categories"] a:last-child { margin-inline-end: auto; }
+.sols-nav ~ main:has(> nav[aria-label="Menu categories"]) section[id] { scroll-margin-top: 4.5rem; }
+.sols-nav ~ main:has(> nav[aria-label="Menu categories"]) h2 { border-color: #29221d; }
+.sols-nav ~ main:has(> nav[aria-label="Menu categories"]) .shrink-0 { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 30rem) {
+  .sols-nav ~ main:has(> nav[aria-label="Menu categories"]) section[id] .flex.justify-between {
+    gap: .625rem;
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+  }
+  .sols-nav ~ main:has(> nav[aria-label="Menu categories"]) .shrink-0 {
+    font-size: .85rem;
+  }
+}

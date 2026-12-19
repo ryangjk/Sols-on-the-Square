@@ -1,10 +1,23 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Footer from './components/Footer'
+import Menu from './pages/Menu'
+import ScrollToTop from './components/ScrollToTop'
+
 function App() {
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
-      <h1 className="text-6xl font-bold text-white">
-        Sols Restaurant
-      </h1>
+    <BrowserRouter>
+    <ScrollToTop />
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+        </Routes>
+      <Footer />
     </div>
+    </BrowserRouter>
   )
 }
 

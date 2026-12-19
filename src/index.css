@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  @layer components {
+  .site-container {
+    @apply w-full max-w-6xl mx-auto px-6 md:px-10;
+  }
+}
+}
