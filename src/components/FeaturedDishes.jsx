@@ -1,9 +1,21 @@
-function FeaturedDishes() {
-  return (
-    <section id="featured" className="site-container min-h-[50vh] py-10">
-      <h2 className="text-3xl font-bold">Featured Dishes</h2>
-    </section>
-  )
-}
+import { useEffect, useRef } from 'react'
+import { mountCarousel } from './solsSlides.js'
+import './carousel.css'
 
-export default FeaturedDishes
+const photos = import.meta.glob('../assets/table/*.webp', {
+  eager: true, query: '?url', import: 'default',
+})
+
+export default function FeaturedDishes() {
+  const root = useRef(null)
+  useEffect(() => mountCarousel(root.current, photos), [])
+  return (
+    <section
+      id="featured"
+      className="sols-show"
+      ref={root}
+      aria-roledescription="carousel"
+      aria-label="Food, drinks and dining information"
+    />
+)
+}

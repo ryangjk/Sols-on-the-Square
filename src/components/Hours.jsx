@@ -17,6 +17,9 @@ function Hours() {
       </h3>
     <div className="mb-5">
         <BusinessStatus />
+        <p className="mt-4 text-sm italic text-stone-600">
+            Our kitchen closes one hour before closing time.
+        </p>
     </div>
       <div className="space-y-3">
         {Object.entries(hours).map(([day, periods]) => (
@@ -41,6 +44,7 @@ function Hours() {
             </div>
           </div>
         ))}
+       
       </div>
     </div>
   )

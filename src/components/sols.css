@@ -62,7 +62,7 @@
 .sols-actions a:last-child, .sols-story a { text-decoration: underline; text-underline-offset: .38rem; }
 .sols-about { background: #f8f4eb; color: #29221d; }
 .sols-story {
-  display: grid; grid-template-columns: 1.12fr 1fr; align-items: center;
+  display: grid; grid-template-columns: 1.5fr 1fr; align-items: center;
   gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 7vw, 6.5rem);
 }
 .sols-story img { width: 100%; height: auto; }
@@ -145,4 +145,55 @@
   .sols-nav ~ main:has(> nav[aria-label="Menu categories"]) .shrink-0 {
     font-size: .85rem;
   }
+}
+
+/* ==================== ORDER MODAL ==================== */
+
+.order-modal {
+  margin: auto;
+  width: min(90%, 440px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #f8f4eb;
+  color: #29221d;
+  border: 1px solid #d2b27a;
+  border-radius: 4px;
+  padding: 0;
+}
+
+.order-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.order-modal h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.order-option {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.order-pickup {
+  background: #191915;
+  color: #fff8e9;
+}
+
+.order-pickup:hover {
+  background: #3e2c23;
+}
+
+.order-delivery {
+  border: 1px solid #b49a68;
+  color: #29221d;
+}
+
+.order-delivery:hover {
+  background: #191915;
+  color: #fff8e9;
 }

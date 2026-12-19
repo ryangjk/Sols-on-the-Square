@@ -48,6 +48,17 @@ const restaurant = {
   // Holiday Hours
   specialHours: {},
 
+    // Online Ordering
+    ordering: {
+    doordash:
+        "https://www.doordash.com/store/sols-on-the-square-289042/",
+
+    uberEats:
+        "https://www.ubereats.com/store/sols-on-the-square/R9qz0XkeSMSDWf31TRL0yw",
+
+    pickupDiscount: 10,
+    },
+
   // Parking
   parking: {
     street:
